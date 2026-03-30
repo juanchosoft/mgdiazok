@@ -303,10 +303,17 @@ $modulo = 'Subir Beneficiarios';
                                 <p class="sb-card-subtitle">Cada fila permite descargar la plantilla y subir el archivo de beneficiarios correspondiente a esa entrega.</p>
                             </div>
 
-                            <button type="button" class="sb-btn-primary" id="btnActualizarEntregas">
-                                <i class="uil uil-sync"></i>
-                                Actualizar
-                            </button>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <a href="admin/ajax/beneficiarios_plantilla.php" class="sb-btn-secondary">
+                                    <i class="uil uil-download-alt"></i>
+                                    Descargar plantilla
+                                </a>
+
+                                <button type="button" class="sb-btn-primary" id="btnActualizarEntregas">
+                                    <i class="uil uil-sync"></i>
+                                    Actualizar
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -452,9 +459,9 @@ $modulo = 'Subir Beneficiarios';
                     <td>${escapeHtml(row.dtcreate || '')}</td>
                     <td>
                         <div class="sb-actions">
-                            <a href="admin/ajax/beneficiarios_plantilla.php?entrega_id=${encodeURIComponent(row.id)}" class="sb-btn-secondary">
-                                <i class="uil uil-download-alt"></i>
-                                Descargar plantilla
+                            <a href="admin/ajax/beneficiarios_export.php?entrega_id=${encodeURIComponent(row.id)}" class="sb-btn-success">
+                                <i class="uil uil-file-download-alt"></i>
+                                Descargar beneficiarios
                             </a>
 
                             <button type="button"
@@ -527,7 +534,7 @@ $modulo = 'Subir Beneficiarios';
         const delimiter = lines[0].includes(';') ? ';' : ',';
         const headers = lines[0].split(delimiter).map(h => h.trim().toLowerCase());
 
-        const required = ['cc', 'nombre', 'celular', 'fecha_nacimiento', 'lugar_recibido', 'fecha_recibido'];
+        const required = ['cc', 'nombre', 'celular', 'fecha_nacimiento', 'fecha_recibido'];
 
         required.forEach(field => {
             if (!headers.includes(field)) {
@@ -647,7 +654,51 @@ $modulo = 'Subir Beneficiarios';
                 return;
             }
 
-            showSuccessAlert(data.output.message || 'Beneficiarios guardados correctamente.');
+            const res       = data.output.response || {};
+            const insertados = res.insertados || 0;
+            const omitidos   = res.omitidos   || [];
+
+            let html = `<div style="text-align:left">
+                <p style="margin-bottom:10px">
+                    <strong>✅ Insertados:</strong> ${insertados}
+                </p>`;
+
+            if (omitidos.length > 0) {
+                html += `<p style="margin-bottom:8px"><strong>⚠️ Omitidos (${omitidos.length}):</strong></p>
+                <div style="max-height:220px;overflow-y:auto;border:1px solid #dbe4f0;border-radius:10px;padding:8px">
+                <table style="width:100%;font-size:.85rem;border-collapse:collapse">
+                    <thead>
+                        <tr style="background:#f1f5f9">
+                            <th style="padding:6px 8px;text-align:left">Fila</th>
+                            <th style="padding:6px 8px;text-align:left">Cédula</th>
+                            <th style="padding:6px 8px;text-align:left">Nombre</th>
+                            <th style="padding:6px 8px;text-align:left">Motivo</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+
+                omitidos.forEach(o => {
+                    html += `<tr style="border-top:1px solid #f1f5f9">
+                        <td style="padding:5px 8px">${escapeHtml(String(o.fila))}</td>
+                        <td style="padding:5px 8px">${escapeHtml(String(o.cc))}</td>
+                        <td style="padding:5px 8px">${escapeHtml(String(o.nombre))}</td>
+                        <td style="padding:5px 8px;color:#b45309">${escapeHtml(String(o.motivo))}</td>
+                    </tr>`;
+                });
+
+                html += `</tbody></table></div>`;
+            }
+
+            html += `</div>`;
+
+            Swal.fire({
+                icon: insertados > 0 ? 'success' : 'warning',
+                title: 'Resultado del proceso',
+                html,
+                width: 700,
+                confirmButtonText: 'Aceptar',
+                confirmButtonColor: '#2563eb'
+            });
         } catch (error) {
             console.error('Error guardando beneficiarios:', error);
             closeAlert();

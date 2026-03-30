@@ -11,8 +11,13 @@ fputcsv($output, [
     'nombre',
     'celular',
     'fecha_nacimiento',
-    'lugar_recibido',
-    'fecha_recibido'
+    'fecha_recibido',
+    'secretaria',
+    'tipo_documento',
+    'programa',
+    'tipo_beneficio',
+    'correo',
+    'municipio'
 ], ';');
 
 fputcsv($output, [
@@ -20,8 +25,13 @@ fputcsv($output, [
     '',
     '',
     'YYYY-MM-DD',
+    'YYYY-MM-DD',
+    'ID o nombre de secretaria',
+    'CC, CE o TI',
     '',
-    'YYYY-MM-DD'
+    '',
+    '',
+    'Nombre exacto del municipio'
 ], ';');
 
 fclose($output);

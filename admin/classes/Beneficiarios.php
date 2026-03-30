@@ -140,8 +140,9 @@ class Beneficiarios
             $pdo = $db->openConect();
             $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-            $ccVistas = [];
+            $ccVistas   = [];
             $insertados = 0;
+            $omitidos   = [];
 
             $pdo->beginTransaction();
 
@@ -151,6 +152,17 @@ class Beneficiarios
                            AND cc = :cc
                          LIMIT 1";
             $stmtCheck = $pdo->prepare($sqlCheck);
+
+            $sqlCheckSecretariaById   = "SELECT id FROM tbl_secretarias WHERE id = :id LIMIT 1";
+            $stmtCheckSecretariaById  = $pdo->prepare($sqlCheckSecretariaById);
+
+            $sqlCheckSecretariaByName = "SELECT id FROM tbl_secretarias WHERE LOWER(secretaria) = LOWER(:nombre) LIMIT 1";
+            $stmtCheckSecretariaByName = $pdo->prepare($sqlCheckSecretariaByName);
+
+            $sqlCheckMunicipio = "SELECT municipio FROM tbl_ciudades_accion_unificada WHERE LOWER(municipio) = LOWER(:municipio) LIMIT 1";
+            $stmtCheckMunicipio = $pdo->prepare($sqlCheckMunicipio);
+
+            $tiposDocumentoValidos = ['CC', 'CE', 'TI'];
 
             $sqlInsert = "INSERT INTO tbl_beneficiarios_requerimiento (
                             tbl_entrega_id,
@@ -162,8 +174,13 @@ class Beneficiarios
                             nombre,
                             celular,
                             fecha_nacimiento,
-                            lugar_recibido,
                             fecha_recibido,
+                            secretaria_beneficiario_id,
+                            tipo_documento,
+                            programa,
+                            tipo_beneficio,
+                            correo,
+                            municipio,
                             tbl_usuario_id,
                             dtcreate
                           ) VALUES (
@@ -176,8 +193,13 @@ class Beneficiarios
                             :nombre,
                             :celular,
                             :fecha_nacimiento,
-                            :lugar_recibido,
                             :fecha_recibido,
+                            :secretaria_beneficiario_id,
+                            :tipo_documento,
+                            :programa,
+                            :tipo_beneficio,
+                            :correo,
+                            :municipio,
                             :tbl_usuario_id,
                             :dtcreate
                           )";
@@ -187,12 +209,17 @@ class Beneficiarios
             foreach ($rows as $index => $row) {
                 $fila = $index + 2;
 
-                $cc               = preg_replace('/[^0-9]/', '', (string)($row['cc'] ?? ''));
-                $nombre           = trim((string)($row['nombre'] ?? ''));
-                $celular          = preg_replace('/[^0-9]/', '', (string)($row['celular'] ?? ''));
-                $fecha_nacimiento = trim((string)($row['fecha_nacimiento'] ?? ''));
-                $lugar_recibido   = trim((string)($row['lugar_recibido'] ?? ''));
-                $fecha_recibido   = trim((string)($row['fecha_recibido'] ?? ''));
+                $cc                        = preg_replace('/[^0-9]/', '', (string)($row['cc'] ?? ''));
+                $nombre                    = trim((string)($row['nombre'] ?? ''));
+                $celular                   = preg_replace('/[^0-9]/', '', (string)($row['celular'] ?? ''));
+                $fecha_nacimiento          = trim((string)($row['fecha_nacimiento'] ?? ''));
+                $fecha_recibido            = trim((string)($row['fecha_recibido'] ?? ''));
+                $secretaria_beneficiario_id = 0;
+                $tipo_documento            = strtoupper(trim((string)($row['tipo_documento'] ?? '')));
+                $programa                  = trim((string)($row['programa'] ?? ''));
+                $tipo_beneficio            = trim((string)($row['tipo_beneficio'] ?? ''));
+                $correo                    = trim((string)($row['correo'] ?? ''));
+                $municipio                 = trim((string)($row['municipio'] ?? ''));
 
                 if ($cc === '') {
                     throw new Exception('La fila ' . $fila . ' no tiene cédula.');
@@ -202,8 +229,47 @@ class Beneficiarios
                     throw new Exception('La fila ' . $fila . ' no tiene nombre.');
                 }
 
+                $secretariaRaw = trim((string)($row['secretaria'] ?? ''));
+                if ($secretariaRaw === '') {
+                    throw new Exception('La fila ' . $fila . ' no tiene secretaria.');
+                }
+
+                if (is_numeric($secretariaRaw)) {
+                    $stmtCheckSecretariaById->execute([':id' => (int)$secretariaRaw]);
+                    $secRow = $stmtCheckSecretariaById->fetch(PDO::FETCH_ASSOC);
+                    if (!$secRow) {
+                        throw new Exception('La fila ' . $fila . ': el ID de secretaria ' . $secretariaRaw . ' no existe en la base de datos.');
+                    }
+                    $secretaria_beneficiario_id = (int)$secretariaRaw;
+                } else {
+                    $stmtCheckSecretariaByName->execute([':nombre' => $secretariaRaw]);
+                    $secRow = $stmtCheckSecretariaByName->fetch(PDO::FETCH_ASSOC);
+                    if (!$secRow) {
+                        throw new Exception('La fila ' . $fila . ': la secretaria "' . $secretariaRaw . '" no existe en la base de datos.');
+                    }
+                    $secretaria_beneficiario_id = (int)$secRow['id'];
+                }
+
+                if ($tipo_documento === '') {
+                    throw new Exception('La fila ' . $fila . ' no tiene tipo de documento.');
+                }
+
+                if (!in_array($tipo_documento, $tiposDocumentoValidos, true)) {
+                    throw new Exception('La fila ' . $fila . ': el tipo de documento "' . $tipo_documento . '" no es válido. Use CC, CE o TI.');
+                }
+
+                if ($municipio !== '') {
+                    $stmtCheckMunicipio->execute([':municipio' => $municipio]);
+                    $municipioRow = $stmtCheckMunicipio->fetch(PDO::FETCH_ASSOC);
+                    if (!$municipioRow) {
+                        throw new Exception('La fila ' . $fila . ': el municipio "' . $municipio . '" no existe en la base de datos.');
+                    }
+                    $municipio = $municipioRow['municipio'];
+                }
+
                 if (isset($ccVistas[$cc])) {
-                    throw new Exception('La cédula ' . $cc . ' está repetida dentro del archivo.');
+                    $omitidos[] = ['fila' => $fila, 'cc' => $cc, 'nombre' => $nombre, 'motivo' => 'Cédula repetida en el archivo'];
+                    continue;
                 }
                 $ccVistas[$cc] = true;
 
@@ -213,23 +279,29 @@ class Beneficiarios
                 ]);
 
                 if ($stmtCheck->fetch(PDO::FETCH_ASSOC)) {
-                    throw new Exception('La cédula ' . $cc . ' ya existe para esta entrega.');
+                    $omitidos[] = ['fila' => $fila, 'cc' => $cc, 'nombre' => $nombre, 'motivo' => 'Ya existe en esta entrega'];
+                    continue;
                 }
 
                 $stmtInsert->execute([
-                    ':tbl_entrega_id'       => $tbl_entrega_id,
-                    ':tbl_requerimiento_id' => $tbl_requerimiento_id,
-                    ':tbl_secretaria_id'    => $tbl_secretaria_id,
-                    ':tbl_departamento_id'  => $tbl_departamento_id,
-                    ':tbl_municipio_id'     => $tbl_municipio_id,
-                    ':cc'                   => $cc,
-                    ':nombre'               => $nombre,
-                    ':celular'              => ($celular !== '') ? $celular : null,
-                    ':fecha_nacimiento'     => self::normalizeDate($fecha_nacimiento),
-                    ':lugar_recibido'       => ($lugar_recibido !== '') ? $lugar_recibido : null,
-                    ':fecha_recibido'       => self::normalizeDate($fecha_recibido),
-                    ':tbl_usuario_id'       => $tbl_usuario_id,
-                    ':dtcreate'             => date('Y-m-d H:i:s')
+                    ':tbl_entrega_id'            => $tbl_entrega_id,
+                    ':tbl_requerimiento_id'      => $tbl_requerimiento_id,
+                    ':tbl_secretaria_id'         => $tbl_secretaria_id,
+                    ':tbl_departamento_id'       => $tbl_departamento_id,
+                    ':tbl_municipio_id'          => $tbl_municipio_id,
+                    ':cc'                        => $cc,
+                    ':nombre'                    => $nombre,
+                    ':celular'                   => ($celular !== '') ? $celular : null,
+                    ':fecha_nacimiento'          => self::normalizeDate($fecha_nacimiento),
+                    ':fecha_recibido'            => self::normalizeDate($fecha_recibido),
+                    ':secretaria_beneficiario_id' => $secretaria_beneficiario_id,
+                    ':tipo_documento'            => $tipo_documento,
+                    ':programa'                  => ($programa !== '') ? $programa : null,
+                    ':tipo_beneficio'            => ($tipo_beneficio !== '') ? $tipo_beneficio : null,
+                    ':correo'                    => ($correo !== '') ? $correo : null,
+                    ':municipio'                 => ($municipio !== '') ? $municipio : null,
+                    ':tbl_usuario_id'            => $tbl_usuario_id,
+                    ':dtcreate'                  => date('Y-m-d H:i:s')
                 ]);
 
                 $insertados++;
@@ -237,10 +309,11 @@ class Beneficiarios
 
             $pdo->commit();
 
-            $response['valid'] = true;
-            $response['message'] = 'Beneficiarios guardados correctamente.';
+            $response['valid']   = true;
+            $response['message'] = 'Proceso completado.';
             $response['response'] = [
-                'insertados' => $insertados
+                'insertados' => $insertados,
+                'omitidos'   => $omitidos
             ];
 
         } catch (Exception $e) {
