@@ -1,0 +1,465 @@
+/* LOGIN CSS */
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.video-background video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+/* BANNER DES DASHBOARD INTERACTIVO  */
+.card.flat-card {
+width: 80%;
+max-width: 5000px; 
+border-radius: 15px; 
+background-color: #f8f9fa; 
+box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2); 
+padding: 20px; 
+border: 2px solid #00923f; 
+transition: all 0.3s ease-in-out; 
+}
+
+/* Estilo para los iconos */
+.icon.feather {
+position: relative;  
+font-size: 30px;  
+cursor: pointer;  
+transition: transform 0.3s ease, color 0.3s ease;  
+}
+
+.feather.icon-user {
+font-size: 20px !important; 
+color: #ffffff;
+}
+
+.icon.feather:hover {
+transform: scale(1.2); 
+color: #ff9900; 
+}
+
+.icon.feather::after {
+content: "Ver más";  
+position: absolute;
+bottom: -25px;  
+left: 65px;  
+transform: translateX(-50%);  
+font-size: 14px;  
+color: #3a3a3a;  
+opacity: 1; 
+transition: opacity 0.3s ease; 
+}
+
+.card.flat-card h4 {
+font-size: 18px;  
+font-weight: bold; 
+}
+
+/* Responsive ajustes */
+@media only screen and (max-width: 991px) {
+.card.flat-card {
+    width: 90%;  
+    max-width: 100%;  
+    padding: 10px; 
+}
+.icon.feather::after {
+    content: none; 
+}
+
+.card.flat-card h4 {
+    font-size: 10px;
+}
+
+.card.flat-card .col-sm-4.text-md-center h5 {
+    font-size: 9px;
+}
+
+.icon.feather::after {
+    font-size: 8px; 
+}
+
+.card.flat-card .row-table h3 {
+    font-size: 10px;  
+}
+.feather.icon-user {
+    font-size: 12px !important; 
+    color: #000000;
+    position: relative; 
+    left: 50px; 
+    top: -25px; 
+}
+}
+
+/* Parte de LOGIN específica */
+body {
+margin: 0;
+padding: 0;
+font-family: 'Roboto', sans-serif;
+background: #f9f9f9;
+overflow: auto; 
+}
+
+.card.borderless.login-card {
+overflow: hidden; 
+height: auto; 
+position: relative;
+border-radius: 40px;
+box-shadow: 0px 8px 30px rgb(0 0 0);
+background-color:#121b1994;
+padding: 10px;
+position: absolute !important;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 60%;
+display: flex;
+flex-direction: row;
+gap: 20px;
+}
+
+.welcome-text {
+position: absolute; 
+top: 170px; 
+left: 30%;
+transform: translateX(-50%); 
+z-index: 10; 
+text-align: center; 
+padding: 10px 20px; 
+border-radius: 8px; 
+max-width: 300px; 
+width: 90%; 
+}
+
+.welcome-title {
+font-size: 1.5rem; 
+color: #000000; 
+margin-bottom: 5px; 
+line-height: 1.2; 
+word-wrap: break-word; 
+}
+
+.welcome-subtitle {
+font-size: 0.9rem; 
+text-align: center;
+color: #ffffff; 
+margin-bottom: 0; 
+line-height: 1.2; 
+word-wrap: break-word;
+white-space: normal;
+}
+
+.btn-primary1 {
+background-color: #28a745;
+color: #fff;
+border: none;
+border-radius: 5px;
+padding: 10px 20px;
+cursor: pointer;
+margin-top: 10px; 
+transition: background-color 0.3s ease;
+}
+
+.btn-primary1:hover {
+background-color: #839a31;
+}
+
+.form-control {
+width: 90%;
+padding: 10px;
+border-radius: 20px;
+border-color: green;
+font-size: 1rem;
+color: #000 !important;
+}
+
+.login-form {
+flex: 1; 
+padding: 20px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: flex-start;
+border-radius: 0 10px 10px 0; 
+}
+
+.login-wrapper .row {
+display: flex; 
+flex-direction: row; 
+}
+
+.login-wrapper .login-form {
+order: -1; 
+flex: 1; 
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: flex-start;
+}
+
+.login-wrapper .login-image {
+flex: 1; 
+display: flex;
+justify-content: center;
+align-items: center;
+margin: -10px 0px 42px 0px;
+}
+
+.login-wrapper .login-image img {
+max-width: 100%; 
+height: auto;
+object-fit: cover;
+border-radius: 20px; 
+}
+
+.video-background {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: -1; 
+overflow: hidden;
+}
+
+.video-background video {
+width: 100%;
+height: 100%;
+object-fit: cover; 
+}
+
+body::-webkit-scrollbar {
+display: none;
+}
+
+@media (max-width: 768px) {
+.card.borderless.login-card {
+    position: relative;
+    width: 70%; 
+    left: 10%; 
+    top: 200px; 
+    transform: translate(0, 0); 
+    right: auto; 
+    transform: translate(0, -50%); 
+}
+
+.welcome-text {
+    position: relative;
+    top: 130px; 
+    left: 10%; 
+    padding: 5px;
+    transform: translate(0, -50%); 
+    text-align: left; 
+}
+
+.welcome-title {
+    font-size: 1rem; 
+    text-align: center; 
+}
+
+.welcome-subtitle {
+    font-size: 0.8rem; 
+    text-align: center; 
+    word-wrap: break-word; 
+    white-space: normal; 
+}
+
+.login-image {
+    display: none !important;
+}
+}
+.form-check {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important; 
+}
+
+/* .form-check-label {
+    margin: 0 !important;
+    color: white !important;
+} */
+.subtitulo {
+    color: white;
+    font-size: 1.1rem;
+    text-align: left;
+    width: 100%;
+    margin-bottom: 1rem;
+    margin-top: 20px;
+}
+@media (max-width: 768px) {
+    .card.borderless.login-card {
+        width: 90%;
+        left: 50%;
+        margin-top: 200px;
+        transform: translate(-50%, -50%);
+        flex-direction: column;
+        padding: 30px 20px;
+        border-radius: 40px;
+    }
+
+    .login-form {
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        padding: 10px;
+    }
+
+    .form-control {
+        width: 100%;
+    }
+
+    .btn-primary1 {
+        width: 100%;
+    }
+
+    .login-wrapper .login-image {
+        display: none !important;
+    }
+}
+/* LOGIN FIN CSS */
+/* MAPA VISITAS DEPARTAMENTE */
+.color-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: gray;
+    display: inline-block;
+  }
+  
+  .color-red {
+    background-color: red;
+  }
+  .color-yellow {
+    background-color: yellow;
+  }
+  .color-blue {
+    background-color: blue;
+  }
+  .color-green {
+    background-color: green;
+  }
+  /* MAPA VISITAS DEPARTAMENTo fin solo el cuadro de los colores */
+    /* Letra de plan de desarrollo */
+
+    /* BOTON DE CERRAR DE LOS MODALES */
+    .btn-close-white {
+    font-size: 1.5rem;
+    opacity: 1;
+    background: none;
+    border: none;
+    }
+
+    .btn-close-white:hover,
+    .btn-close-white:focus {
+    color: #fff;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.7);
+    outline: none;
+    }
+.custom-tab {
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  color: #333 !important;
+  font-weight: 500;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.custom-tab:hover {
+  color: #007bff;
+  border-bottom: 2px solid #007bff;
+}
+
+.custom-tab.active {
+  color: #007bff !important;
+  border-bottom: 2px solid #007bff !important;
+}
+/* SUBMENU DE MAPAS */
+/* mapa_iscritos_Departamento */
+ /* Cards internas */
+.estadistica-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+
+/* Iconos */
+.icon-stat {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #f1f3f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+/* .estadistica-card:nth-of-type(3) .icon-stat,
+.estadistica-card:nth-of-type(4) .icon-stat {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+}
+
+.estadistica-card:nth-of-type(4) .icon-stat img,
+.estadistica-card:nth-of-type(3) .icon-stat img {
+  width: 38px;
+  height: 38px;
+  filter: brightness(0) invert(1);
+} */
+/* Aumentar tamaño de TODOS los iconos del modal */
+#modalDepartamento .icon-stat {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+}
+
+#modalDepartamento .icon-stat img {
+  width: 70px;
+  height: 70px;
+}
+
+.icon-stat img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+/* Progress */
+.progress-soft {
+  height: 10px;
+  border-radius: 20px;
+  background: #edf0f4;
+}
+
+.progress-soft .progress-bar {
+  border-radius: 20px;
+  transition: width .6s ease;
+}
+
+/* Gradientes */
+.bg-gradient-primary {
+  background: linear-gradient(90deg,#667eea,#764ba2);
+}
+.bg-gradient-success {
+  background: linear-gradient(90deg,#11998e,#38ef7d);
+}
+.bg-gradient-danger {
+  background: linear-gradient(90deg,#ee0979,#ff6a00);
+}
+.bg-gradient-secondary {
+  background: linear-gradient(90deg,#ffd89b,#19547b);
+}
