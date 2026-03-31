@@ -20,19 +20,25 @@ $modulo = 'Registro Requerimiento';
 
 // Departamentos
 $arrDep = Departamento::getAll(null);
-$arrDep = $arrDep['output']['response'];
+$arrDep = $arrDep['output']['response'] ?? [];
+
 $optionDep = '<option value="">Seleccione departamento</option>';
 foreach ($arrDep as $val) {
-    $selected = ($val['codigo_departamento'] == '68') ? 'selected' : '';
-    $optionDep .= "<option value='" . $val['codigo_departamento'] . "' $selected>" . $val['codigo_departamento'] . " - " . $val['departamento'] . "</option>";
+    $codigo = htmlspecialchars($val['codigo_departamento'] ?? '', ENT_QUOTES, 'UTF-8');
+    $nombre = htmlspecialchars($val['departamento'] ?? '', ENT_QUOTES, 'UTF-8');
+    $selected = ($codigo === '68') ? 'selected' : '';
+    $optionDep .= "<option value=\"{$codigo}\" {$selected}>{$codigo} - {$nombre}</option>";
 }
 
 // Secretarías
 $arrSecretaria = Secretarias::getAll(null);
-$arrSecretaria = $arrSecretaria['output']['response'];
+$arrSecretaria = $arrSecretaria['output']['response'] ?? [];
+
 $optionSecretaria = '<option value="">Seleccione</option>';
 foreach ($arrSecretaria as $val) {
-    $optionSecretaria .= "<option value='" . $val['id'] . "'>" . $val['secretaria'] . "</option>";
+    $id = htmlspecialchars($val['id'] ?? '', ENT_QUOTES, 'UTF-8');
+    $secretaria = htmlspecialchars($val['secretaria'] ?? '', ENT_QUOTES, 'UTF-8');
+    $optionSecretaria .= "<option value=\"{$id}\">{$secretaria}</option>";
 }
 ?>
 
@@ -69,9 +75,7 @@ foreach ($arrSecretaria as $val) {
         linear-gradient(180deg, #f7fbff 0%, #f4f8ff 100%);
     }
 
-    .rq-page-wrap{
-      padding-bottom:30px;
-    }
+    .rq-page-wrap{ padding-bottom:30px; }
 
     .rq-hero{
       position:relative;
@@ -115,14 +119,7 @@ foreach ($arrSecretaria as $val) {
       font-weight:900;
       letter-spacing:-.04em;
       margin-bottom:12px;
-      color:rgba(255,255,255,.78);
-    }
-
-    .rq-hero-text{
-      color:rgba(255,255,255,.78);
-      max-width:760px;
-      margin:0;
-      font-size:1rem;
+      color:rgba(255,255,255,.90);
     }
 
     .rq-mini{
@@ -171,10 +168,7 @@ foreach ($arrSecretaria as $val) {
       background:linear-gradient(90deg, var(--rq-primary), var(--rq-primary-2), var(--rq-success));
     }
 
-    .rq-card-header{
-      padding:26px 28px 10px;
-    }
-
+    .rq-card-header{ padding:26px 28px 10px; }
     .rq-card-title{
       margin:0 0 6px 0;
       color:var(--rq-dark);
@@ -182,16 +176,13 @@ foreach ($arrSecretaria as $val) {
       font-size:1.35rem;
       letter-spacing:-.03em;
     }
-
     .rq-card-subtitle{
       color:var(--rq-muted);
       margin:0;
       font-size:.95rem;
     }
 
-    .rq-card-body{
-      padding:18px 28px 28px;
-    }
+    .rq-card-body{ padding:18px 28px 28px; }
 
     .rq-pill{
       display:inline-flex;
@@ -270,24 +261,6 @@ foreach ($arrSecretaria as $val) {
       transition:.25s ease;
     }
 
-    .rq-upload:hover{
-      border-color:var(--rq-primary);
-      transform:translateY(-1px);
-      box-shadow:0 16px 34px rgba(37,99,235,.08);
-    }
-
-    .rq-upload h5{
-      margin-bottom:6px;
-      font-weight:900;
-      color:var(--rq-dark);
-    }
-
-    .rq-upload p{
-      margin-bottom:14px;
-      color:var(--rq-muted);
-      font-size:.92rem;
-    }
-
     .rq-upload input[type=file]{
       border-radius:16px;
       border:1px solid var(--rq-border);
@@ -295,7 +268,8 @@ foreach ($arrSecretaria as $val) {
       background:#fff;
     }
 
-    .rq-file-status{
+    .rq-file-status,
+    .rq-select-status{
       margin-top:10px;
       color:var(--rq-muted);
       font-size:.88rem;
@@ -328,41 +302,6 @@ foreach ($arrSecretaria as $val) {
       box-shadow:0 16px 34px rgba(37,99,235,.26);
     }
 
-    .btn-rq-primary:hover,
-    .btn-rq-secondary:hover{
-      transform:translateY(-1px);
-    }
-
-    .rq-table-wrap{
-      border-radius:22px;
-      overflow:hidden;
-      border:1px solid #edf2f8;
-      background:#fff;
-    }
-
-    .rq-table thead th{
-      background:linear-gradient(135deg, #0f172a, #162033);
-      color:#fff;
-      border:none;
-      font-size:.83rem;
-      font-weight:800;
-      text-transform:uppercase;
-      padding:15px 14px;
-      white-space:nowrap;
-    }
-
-    .rq-table tbody td{
-      padding:14px;
-      vertical-align:middle;
-      border-color:#edf2f8;
-      color:var(--rq-text);
-      white-space:nowrap;
-    }
-
-    .rq-table tbody tr:hover{
-      background:#f8fbff;
-    }
-
     .rq-chip{
       display:inline-flex;
       align-items:center;
@@ -374,34 +313,6 @@ foreach ($arrSecretaria as $val) {
       font-size:.78rem;
       font-weight:800;
       border:1px solid rgba(37,99,235,.12);
-    }
-
-    .rq-doc-btn{
-      display:inline-flex;
-      align-items:center;
-      gap:6px;
-      padding:8px 12px;
-      border-radius:999px;
-      background:#f5f9ff;
-      color:var(--rq-primary);
-      font-size:.82rem;
-      font-weight:800;
-      text-decoration:none;
-      border:1px solid rgba(37,99,235,.18);
-    }
-
-    .rq-empty{
-      text-align:center;
-      padding:34px 18px !important;
-      color:var(--rq-muted) !important;
-      font-weight:600;
-    }
-
-    .rq-select-status{
-      margin-top:8px;
-      font-size:.82rem;
-      color:var(--rq-muted);
-      font-weight:700;
     }
 
     @media (max-width: 991.98px){
@@ -423,8 +334,6 @@ foreach ($arrSecretaria as $val) {
     <?php include './admin/include/header.php'; ?>
 
     <div class="content">
-     
-
       <div class="rq-page-wrap">
         <div class="col-12 col-xxl-11 mx-auto">
 
@@ -436,9 +345,6 @@ foreach ($arrSecretaria as $val) {
                   Gestión estratégica de requerimientos
                 </div>
                 <h1 class="rq-hero-title">Registro de requerimientos</h1>
-                <p class="rq-hero-text">
-                  
-                </p>
               </div>
               <div class="col-lg-4">
                 <div class="row g-3">
@@ -518,19 +424,21 @@ foreach ($arrSecretaria as $val) {
                         </div>
                       </div>
 
-                      <div class="col-sm-6 col-lg-4">
-                        <div class="form-floating">
-                          <select class="form-select"
-                                  id="tbl_municipio_id"
-                                  name="tbl_municipio_id"
-                                  required>
-                            <option value="">Cargando municipios...</option>
-                          </select>
-                          <label>Municipio <span class="text-danger">*</span></label>
-                        </div>
+                      <div class="col-sm-12 col-lg-4">
+                        <label for="tbl_municipio_id" class="form-label fw-bold">
+                          Municipios <span class="text-danger">*</span>
+                        </label>
+                        <select class="form-select"
+                                id="tbl_municipio_id"
+                                name="tbl_municipio_id[]"
+                                multiple
+                                required
+                                style="min-height:180px;">
+                        </select>
                         <div class="rq-select-status" id="statusMunicipio">
                           Esperando carga de municipios...
                         </div>
+                        <small class="text-muted">Mantén presionada la tecla Ctrl para seleccionar varios municipios.</small>
                       </div>
 
                       <div class="col-md-6 col-lg-4">
@@ -555,7 +463,6 @@ foreach ($arrSecretaria as $val) {
                                  inputmode="numeric"
                                  pattern="[0-9]*"
                                  maxlength="10"
-                                 oninput="this.value = this.value.replace(/[^0-9]/g, '')"
                                  required>
                           <label>Cantidad <span class="text-danger">*</span></label>
                         </div>
@@ -622,60 +529,50 @@ foreach ($arrSecretaria as $val) {
                 </div>
               </form>
             </div>
-          </div>          
+          </div>
+
+          <div class="rq-card">
+            <div class="rq-card-header">
+              <h3 class="rq-card-title">Listado de requerimientos</h3>
+              <p class="rq-card-subtitle">Consulta general de registros realizados.</p>
+            </div>
+            <div class="rq-card-body">
+              <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Secretaría</th>
+                      <th>Departamento</th>
+                      <th>Municipios</th>
+                      <th>Requerimiento</th>
+                      <th>Cantidad</th>
+                      <th>Beneficiados</th>
+                      <th>Documento</th>
+                      <th>Fecha</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbodyRequerimiento">
+                    <tr>
+                      <td colspan="9" class="text-center">Cargando información...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <?php include './admin/include/footer.php'; ?>
         </div>
       </div>
-
-      <?php include './admin/include/footer.php'; ?>
     </div>
   </main>
-  <script>
-document.addEventListener('DOMContentLoaded', function () {
-  const cantidadInput = document.getElementById('cantidad');
 
-  if (cantidadInput) {
-    cantidadInput.addEventListener('input', function () {
-      this.value = this.value.replace(/[^0-9]/g, '');
-    });
-  }
-});
-</script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-<?php include 'admin/include/gerenic_script.php'; ?>
-
-<script src="admin/js/lib/util.js"></script>
-<script src="admin/js/departamento.js"></script>
-<script src="admin/js/requerimiento.js"></script>
-
-<?php include 'admin/include/scriptsgober360.php'; ?>
-
-
-
-
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const inputDocumento = document.getElementById('documento');
-      const infoDocumento = document.getElementById('documentoInfo');
-
-      if (inputDocumento && infoDocumento) {
-        inputDocumento.addEventListener('change', function () {
-          if (this.files && this.files.length > 0) {
-            const file = this.files[0];
-            const sizeKb = Math.round(file.size / 1024);
-            infoDocumento.innerHTML =
-              '<span style="color:#0f172a;font-weight:800;">Archivo seleccionado:</span> ' +
-              file.name +
-              ' <span style="color:#64748b;">(' + sizeKb + ' KB)</span>';
-          } else {
-            infoDocumento.innerHTML = 'No has seleccionado ningún archivo.';
-          }
-        });
-      }
-    });
-  </script>
+  <?php include 'admin/include/gerenic_script.php'; ?>
+  <script src="admin/js/requerimiento.js"></script>
+  <?php include 'admin/include/scriptsgober360.php'; ?>
 </body>
 </html>

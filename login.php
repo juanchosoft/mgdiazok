@@ -24,7 +24,7 @@ if (isset($_GET['logout'])) {
 }
 
 if (isset($_SESSION['session_user'])) {
-    header('Location: dashboard.php');
+    header('Location: dashboardnew.php');
     exit;
 }
 
@@ -55,7 +55,7 @@ if ($op === 'pms_usrlogin') {
             if ($isAlcaldeOAuxiliar) {
                 header('Location: departamentos.php?pilar=' . Util::getIdentificadorPilarPrincipal());
             } else {
-                header('Location: dashboard.php');
+                header('Location: dashboardnew.php');
             }
             exit;
         } else {

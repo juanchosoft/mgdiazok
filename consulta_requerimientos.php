@@ -172,7 +172,8 @@ $modulo = 'Consulta Requerimientos';
 
         .rq-table{
             width:100%;
-            border-collapse:collapse;
+            border-collapse:separate;
+            border-spacing:0;
             min-width:1450px;
         }
 
@@ -180,57 +181,142 @@ $modulo = 'Consulta Requerimientos';
             background:linear-gradient(135deg, #0f172a, #162033);
             color:#fff;
             border:none;
-            font-size:.83rem;
+            font-size:.79rem;
             font-weight:800;
             text-transform:uppercase;
-            padding:15px 14px;
+            padding:12px 12px;
             white-space:nowrap;
             text-align:left;
+            line-height:1.1;
         }
 
-   .rq-table tbody td{
-    padding:14px;
-    vertical-align:top;
-    font-size:14px;
-    border-bottom:1px solid #edf2f8;
-    color:var(--rq-text);
-}
+        .rq-table tbody td{
+            padding:9px 12px;
+            vertical-align:top;
+            font-size:13px;
+            border-bottom:1px solid #edf2f8;
+            color:var(--rq-text);
+            line-height:1.35;
+        }
 
-.rq-col-requerimiento,
-.rq-col-observaciones{
-    width: 260px;
-    min-width: 260px;
-    max-width: 260px;
-}
-
-.rq-text-preview{
-    display:block;
-    max-width:260px;
-    min-width:260px;
-    white-space:normal;
-    word-break:break-word;
-    overflow-wrap:anywhere;
-    line-height:1.45;
-}
-
-.rq-text-preview .btn-ver-mas{
-    display:inline-block;
-    margin-top:6px;
-    margin-left:0;
-}
         .rq-table tbody tr:hover{
             background:#f8fbff;
+        }
+
+        .rq-table tbody td strong{
+            font-size:13px;
+        }
+
+        .rq-col-secretaria{
+            min-width:130px;
+            width:130px;
+        }
+
+        .rq-col-departamento{
+            min-width:120px;
+            width:120px;
+        }
+
+        .rq-col-municipio{
+            min-width:240px;
+            width:240px;
+            max-width:240px;
+        }
+
+        .rq-col-requerimiento,
+        .rq-col-observaciones{
+            width:220px;
+            min-width:220px;
+            max-width:220px;
+        }
+
+        .rq-col-cantidad{
+            min-width:90px;
+            width:90px;
+        }
+
+        .rq-col-beneficiados{
+            min-width:110px;
+            width:110px;
+        }
+
+        .rq-col-documento{
+            min-width:115px;
+            width:115px;
+        }
+
+        .rq-col-estado{
+            min-width:110px;
+            width:110px;
+        }
+
+        .rq-col-procesado{
+            min-width:130px;
+            width:130px;
+        }
+
+        .rq-col-fecha-proceso{
+            min-width:125px;
+            width:125px;
+        }
+
+        .rq-col-acciones{
+            min-width:170px;
+            width:170px;
+        }
+
+        .rq-col-fecha-registro{
+            min-width:125px;
+            width:125px;
+        }
+
+        .rq-text-preview{
+            display:block;
+            width:100%;
+            white-space:normal;
+            word-break:break-word;
+            overflow-wrap:anywhere;
+            line-height:1.35;
+        }
+
+        .rq-text-preview .btn-ver-mas{
+            display:inline-block;
+            margin-top:4px;
+            margin-left:0;
+        }
+
+        .rq-municipios-preview{
+            display:block;
+            max-width:240px;
+            line-height:1.3;
+            color:var(--rq-text);
+        }
+
+        .rq-municipios-box{
+            display:-webkit-box;
+            -webkit-line-clamp:3;
+            -webkit-box-orient:vertical;
+            overflow:hidden;
+            white-space:normal;
+            word-break:break-word;
+            overflow-wrap:anywhere;
+        }
+
+        .rq-municipios-preview.expandido .rq-municipios-box{
+            display:block;
+            -webkit-line-clamp:unset;
+            overflow:visible;
         }
 
         .rq-doc-btn{
             display:inline-flex;
             align-items:center;
             gap:6px;
-            padding:8px 12px;
+            padding:6px 10px;
             border-radius:999px;
             background:#f5f9ff;
             color:var(--rq-primary);
-            font-size:.82rem;
+            font-size:.78rem;
             font-weight:800;
             text-decoration:none;
             border:1px solid rgba(37,99,235,.18);
@@ -240,10 +326,11 @@ $modulo = 'Consulta Requerimientos';
             display:inline-flex;
             align-items:center;
             gap:6px;
-            padding:7px 12px;
+            padding:6px 10px;
             border-radius:999px;
-            font-size:.78rem;
+            font-size:.75rem;
             font-weight:800;
+            line-height:1;
         }
 
         .rq-pendiente{
@@ -289,13 +376,14 @@ $modulo = 'Consulta Requerimientos';
 
         .rq-action-group{
             display:flex;
-            gap:8px;
+            gap:6px;
             flex-wrap:wrap;
+            align-items:center;
         }
 
         .rq-user-process{
-            font-size:.82rem;
-            line-height:1.4;
+            font-size:.8rem;
+            line-height:1.3;
             color:#475569;
         }
 
@@ -304,25 +392,32 @@ $modulo = 'Consulta Requerimientos';
             background:transparent;
             color:#2563eb;
             font-weight:700;
-            font-size:.8rem;
-            margin-left:6px;
+            font-size:.78rem;
             cursor:pointer;
             padding:0;
+            line-height:1.2;
         }
 
         .btn-ver-mas:hover{
             text-decoration:underline;
         }
 
-        .rq-text-preview{
-            max-width:280px;
-            white-space:normal;
-            line-height:1.45;
+        .rq-muted-small{
+            color:#64748b;
+            font-size:.78rem;
         }
 
         @media (max-width: 991.98px){
             .rq-hero{padding:24px;}
             .rq-card-header,.rq-card-body{padding-left:18px;padding-right:18px;}
+            .rq-col-municipio{
+                min-width:220px;
+                width:220px;
+                max-width:220px;
+            }
+            .rq-municipios-preview{
+                max-width:220px;
+            }
         }
     </style>
 </head>
@@ -377,19 +472,19 @@ $modulo = 'Consulta Requerimientos';
                                 <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th>Secretaría</th>
-                                        <th>Departamento</th>
-                                        <th>Municipio</th>
+                                        <th class="rq-col-secretaria">Secretaría</th>
+                                        <th class="rq-col-departamento">Departamento</th>
+                                        <th class="rq-col-municipio">Municipio</th>
                                         <th class="rq-col-requerimiento">Requerimiento</th>
-                                        <th>Cantidad</th>
-                                        <th>Beneficiados</th>
+                                        <th class="rq-col-cantidad">Cantidad</th>
+                                        <th class="rq-col-beneficiados">Beneficiados</th>
                                         <th class="rq-col-observaciones">Observaciones</th>
-                                        <th>Documento</th>
-                                        <th>Estado</th>
-                                        <th>Procesado por</th>
-                                        <th>Fecha proceso</th>
-                                        <th>Acciones</th>
-                                        <th>Fecha registro</th>
+                                        <th class="rq-col-documento">Documento</th>
+                                        <th class="rq-col-estado">Estado</th>
+                                        <th class="rq-col-procesado">Procesado por</th>
+                                        <th class="rq-col-fecha-proceso">Fecha proceso</th>
+                                        <th class="rq-col-acciones">Acciones</th>
+                                        <th class="rq-col-fecha-registro">Fecha registro</th>
                                     </tr>
                                 </thead>
                                 <tbody id="tbodyRequerimiento">
@@ -429,26 +524,44 @@ $modulo = 'Consulta Requerimientos';
             .replace(/'/g, '&#039;');
     }
 
-function truncateText(text, length = 60) {
-    if (!text) return '';
+    function truncateText(text, length = 60) {
+        if (!text) return '';
 
-    const cleanText = text.toString().trim();
+        const cleanText = text.toString().trim();
 
-    if (cleanText.length <= length) {
-        return `<span>${escapeHtml(cleanText)}</span>`;
+        if (cleanText.length <= length) {
+            return `<span>${escapeHtml(cleanText)}</span>`;
+        }
+
+        const shortText = cleanText.substring(0, length);
+
+        return `
+            <span>${escapeHtml(shortText)}...</span><br>
+            <button type="button" class="btn-ver-mas" data-text="${escapeHtml(cleanText)}">
+                Ver más
+            </button>
+        `;
     }
 
-    const shortText = cleanText.substring(0, length);
+    function renderMunicipios(text, previewLength = 140) {
+        if (!text) return '<span class="rq-muted-small">Sin municipio</span>';
 
-    return `
-        <span>${escapeHtml(shortText)}...</span><br>
-        <button type="button" class="btn-ver-mas" data-text="${escapeHtml(cleanText)}">
-            Ver más
-        </button>
-    `;
-}
+        const cleanText = text.toString().trim();
+        const needsButton = cleanText.length > previewLength;
 
-    function showLoadingAlert(title = 'Procesando...', text = 'Por favor espera un momento.') {
+        return `
+            <div class="rq-municipios-preview ${needsButton ? '' : 'expandido'}">
+                <div class="rq-municipios-box">${escapeHtml(cleanText)}</div>
+                ${
+                    needsButton
+                        ? `<button type="button" class="btn-ver-mas btn-toggle-municipios">Ver más</button>`
+                        : ''
+                }
+            </div>
+        `;
+    }
+
+    function showLoadingAlert(title = 'Procesando...', text = 'Por favor espera un momento...') {
         if (typeof Swal === 'undefined') return;
         Swal.fire({
             title: title,
@@ -467,9 +580,9 @@ function truncateText(text, length = 60) {
         Swal.close();
     }
 
-    function showSuccessAlert(message = 'Proceso realizado correctamente.') {
+    async function showSuccessAlert(message = 'Proceso realizado correctamente.') {
         if (typeof Swal === 'undefined') return;
-        Swal.fire({
+        await Swal.fire({
             icon: 'success',
             title: 'Éxito',
             text: message,
@@ -537,13 +650,13 @@ function truncateText(text, length = 60) {
     }
 
     function getEstadoBadge(estado) {
-        const current = (estado || 'pendiente').toLowerCase();
+        const current = String(estado || '').toLowerCase();
 
-        if (current === 'aprobado') {
+        if (current === '2' || current === 'aprobado') {
             return `<span class="rq-badge-status rq-aprobado">Aprobado</span>`;
         }
 
-        if (current === 'rechazado') {
+        if (current === '3' || current === 'rechazado') {
             return `<span class="rq-badge-status rq-rechazado">Rechazado</span>`;
         }
 
@@ -551,9 +664,9 @@ function truncateText(text, length = 60) {
     }
 
     function getAcciones(row) {
-        const estado = (row.estado_proceso || 'pendiente').toLowerCase();
+        const estado = String(row.estado_proceso_texto || row.estado_proceso || '').toLowerCase();
 
-        if (estado === 'aprobado' || estado === 'rechazado') {
+        if (estado === '2' || estado === '3' || estado === 'aprobado' || estado === 'rechazado') {
             return `<span class="text-muted fw-bold">Proceso finalizado</span>`;
         }
 
@@ -595,23 +708,25 @@ function truncateText(text, length = 60) {
             html += `
                 <tr>
                     <td><strong>${escapeHtml(row.id)}</strong></td>
-                    <td>${escapeHtml(row.secretaria || '')}</td>
-                    <td>${escapeHtml(row.departamento || row.tbl_departamento_id || '')}</td>
-                    <td>${escapeHtml(row.municipio || '')}</td>
+                    <td class="rq-col-secretaria">${escapeHtml(row.secretaria || '')}</td>
+                    <td class="rq-col-departamento">${escapeHtml(row.departamento || row.tbl_departamento_id || '')}</td>
+                    <td class="rq-col-municipio">
+                        ${renderMunicipios(row.municipios || row.municipio || '')}
+                    </td>
                     <td class="rq-col-requerimiento">
                         <div class="rq-text-preview">${truncateText(row.requerimiento, 70)}</div>
                     </td>
-                    <td>${escapeHtml(row.cantidad || 0)}</td>
-                    <td>${escapeHtml(row.beneficiados || '')}</td>
+                    <td class="rq-col-cantidad">${escapeHtml(row.cantidad || 0)}</td>
+                    <td class="rq-col-beneficiados">${escapeHtml(row.beneficiados || '')}</td>
                     <td class="rq-col-observaciones">
                         <div class="rq-text-preview">${truncateText(row.observaciones, 70)}</div>
                     </td>
-                    <td>${documento}</td>
-                    <td>${getEstadoBadge(row.estado_proceso)}</td>
-                    <td>${escapeHtml(row.usuario_proceso || 'Sin procesar')}</td>
-                    <td>${escapeHtml(row.fecha_proceso || '')}</td>
-                    <td>${getAcciones(row)}</td>
-                    <td>${escapeHtml(row.dtcreate || '')}</td>
+                    <td class="rq-col-documento">${documento}</td>
+                    <td class="rq-col-estado">${getEstadoBadge(row.estado_proceso_texto || row.estado_proceso)}</td>
+                    <td class="rq-col-procesado">${escapeHtml(row.usuario_proceso || 'Sin procesar')}</td>
+                    <td class="rq-col-fecha-proceso">${escapeHtml(row.fecha_proceso || '')}</td>
+                    <td class="rq-col-acciones">${getAcciones(row)}</td>
+                    <td class="rq-col-fecha-registro">${escapeHtml(row.dtcreate || '')}</td>
                 </tr>
             `;
         });
@@ -629,6 +744,7 @@ function truncateText(text, length = 60) {
 
             const response = await fetch('admin/ajax/requerimiento.php', {
                 method: 'POST',
+                cache: 'no-store',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
                 },
@@ -645,7 +761,7 @@ function truncateText(text, length = 60) {
                 closeAlert();
                 setErrorTable('La respuesta del servidor no es válida.');
                 showErrorAlert('La respuesta del servidor no es válida. Revisa admin/ajax/requerimiento.php y Requerimiento::getAll().');
-                return;
+                return false;
             }
 
             closeAlert();
@@ -653,21 +769,23 @@ function truncateText(text, length = 60) {
             if (!data || !data.output) {
                 setErrorTable('La respuesta del servidor no tiene la estructura esperada.');
                 showErrorAlert('La respuesta del servidor no tiene la estructura esperada.');
-                return;
+                return false;
             }
 
             if (data.output.valid !== true) {
                 setErrorTable(data.output.message || 'No fue posible consultar la información.');
                 showErrorAlert(data.output.message || 'No fue posible consultar la información.');
-                return;
+                return false;
             }
 
             renderRows(data.output.response || []);
+            return true;
         } catch (error) {
             console.error('Error cargando requerimientos:', error);
             closeAlert();
             setErrorTable('Ocurrió un error al cargar los requerimientos.');
             showErrorAlert('Ocurrió un error al cargar los requerimientos.');
+            return false;
         }
     }
 
@@ -700,6 +818,7 @@ function truncateText(text, length = 60) {
 
             const response = await fetch('admin/ajax/requerimiento.php', {
                 method: 'POST',
+                cache: 'no-store',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
                 },
@@ -718,9 +837,8 @@ function truncateText(text, length = 60) {
                 return;
             }
 
-            closeAlert();
-
             if (!data || !data.output || data.output.valid !== true) {
+                closeAlert();
                 showErrorAlert(
                     (data && data.output && data.output.message)
                         ? data.output.message
@@ -729,8 +847,11 @@ function truncateText(text, length = 60) {
                 return;
             }
 
-            showSuccessAlert(data.output.message || 'Estado actualizado correctamente.');
-            await cargarRequerimientos(false);
+            const actualizado = await cargarRequerimientos(false);
+
+            if (actualizado) {
+                await showSuccessAlert(data.output.message || 'Estado actualizado correctamente.');
+            }
         } catch (error) {
             console.error('Error procesando estado:', error);
             closeAlert();
@@ -746,7 +867,18 @@ function truncateText(text, length = 60) {
 
     tbody.addEventListener('click', function (event) {
         const verMasBtn = event.target.closest('.btn-ver-mas');
-        if (verMasBtn) {
+        const toggleMunicipiosBtn = event.target.closest('.btn-toggle-municipios');
+
+        if (toggleMunicipiosBtn) {
+            const container = toggleMunicipiosBtn.closest('.rq-municipios-preview');
+            if (container) {
+                container.classList.toggle('expandido');
+                toggleMunicipiosBtn.textContent = container.classList.contains('expandido') ? 'Ver menos' : 'Ver más';
+            }
+            return;
+        }
+
+        if (verMasBtn && !toggleMunicipiosBtn) {
             const texto = verMasBtn.getAttribute('data-text') || '';
 
             Swal.fire({
@@ -790,6 +922,5 @@ function truncateText(text, length = 60) {
     });
 })();
 </script>
-
 </body>
 </html>

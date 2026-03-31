@@ -107,6 +107,7 @@ $modulo = 'Entregas';
         }
 
         .en-card-header{ padding:26px 28px 10px; }
+
         .en-card-title{
             margin:0 0 6px 0;
             color:var(--en-dark);
@@ -125,17 +126,19 @@ $modulo = 'Entregas';
         .en-btn-primary,
         .en-btn-secondary{
             border:none;
-            border-radius:12px;
-            padding:10px 14px;
+            border-radius:10px;
+            padding:7px 11px;
             font-weight:800;
             cursor:pointer;
             transition:all .2s ease;
+            font-size:.78rem;
+            line-height:1.2;
         }
 
         .en-btn-primary{
             color:#fff;
             background:linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #0ea5e9 100%);
-            box-shadow:0 16px 34px rgba(37,99,235,.26);
+            box-shadow:0 12px 24px rgba(37,99,235,.22);
         }
 
         .en-btn-secondary{
@@ -144,7 +147,8 @@ $modulo = 'Entregas';
             text-decoration:none;
             display:inline-flex;
             align-items:center;
-            gap:8px;
+            gap:6px;
+            border:1px solid #dbe7ff;
         }
 
         .en-table-wrap{
@@ -164,34 +168,78 @@ $modulo = 'Entregas';
             background:linear-gradient(135deg, #0f172a, #162033);
             color:#fff;
             border:none;
-            font-size:.83rem;
+            font-size:.76rem;
             font-weight:800;
             text-transform:uppercase;
-            padding:15px 14px;
+            padding:11px 12px;
             white-space:nowrap;
             text-align:left;
+            line-height:1.15;
         }
 
         .en-table tbody td{
-            padding:14px;
+            padding:9px 12px;
             vertical-align:top;
             border-bottom:1px solid #edf2f8;
             color:var(--en-text);
+            font-size:12px;
+            line-height:1.35;
         }
 
         .en-table tbody tr:hover{
             background:#f8fbff;
         }
 
+        .en-table tbody td strong{
+            font-size:12px;
+        }
+
+        .en-col-secretaria{
+            min-width:110px;
+            width:110px;
+        }
+
+        .en-col-departamento{
+            min-width:110px;
+            width:110px;
+        }
+
+        .en-col-municipio{
+            min-width:340px;
+            width:340px;
+            max-width:340px;
+        }
+
+        .en-col-requerimiento{
+            min-width:220px;
+            width:220px;
+            max-width:220px;
+        }
+
+        .en-col-documento{
+            min-width:120px;
+            width:120px;
+        }
+
+        .en-col-fecha{
+            min-width:150px;
+            width:150px;
+        }
+
+        .en-col-acciones{
+            min-width:145px;
+            width:145px;
+        }
+
         .en-doc-btn{
             display:inline-flex;
             align-items:center;
             gap:6px;
-            padding:8px 12px;
+            padding:5px 9px;
             border-radius:999px;
             background:#f5f9ff;
             color:var(--en-primary);
-            font-size:.82rem;
+            font-size:.74rem;
             font-weight:800;
             text-decoration:none;
             border:1px solid rgba(37,99,235,.18);
@@ -224,21 +272,73 @@ $modulo = 'Entregas';
             gap:6px;
         }
 
-        .en-field label{
-            font-weight:800;
-            color:#0f172a;
-            font-size:.9rem;
-        }
-
+      
         .en-field input,
-        .en-field textarea{
-            border:1px solid #dbe4f0;
-            border-radius:12px;
-            padding:12px 14px;
-            font-size:.94rem;
-            width:100%;
-        }
+ .en-field textarea{
+    min-height:120px;
+    resize:vertical;
+    font-size:.90rem;
+}
 
+.en-mini-card{
+    background:#f8fbff;
+    border:1px solid #e2e8f0;
+    border-radius:14px;
+    padding:10px 12px;
+    min-height:54px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.en-mini-card strong{
+    display:block;
+    color:#0f172a;
+    margin-bottom:0;
+    font-size:.95rem;
+    line-height:1.35;
+    text-align:center;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    width:100%;
+}
+
+.en-mini-card-scroll{
+    min-height:54px;
+    max-height:240px;
+    overflow:auto;
+    align-items:flex-start;
+    justify-content:flex-start;
+    padding:12px;
+}
+
+.en-mini-card-scroll strong{
+    text-align:left;
+    font-size:.82rem;
+    line-height:1.55;
+    font-weight:700;
+}
+
+.en-modal-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-top:16px;
+}
+
+.en-field label{
+    font-weight:800;
+    color:#0f172a;
+    font-size:.84rem;
+    text-align:center;
+}
+
+
+
+.swal2-popup .en-doc-btn{
+    font-size:.74rem;
+    padding:6px 10px;
+}
         .en-field textarea{
             min-height:140px;
             resize:vertical;
@@ -248,23 +348,81 @@ $modulo = 'Entregas';
             grid-column:1 / -1;
         }
 
-        .en-mini-card{
-            background:#f8fbff;
-            border:1px solid #e2e8f0;
-            border-radius:14px;
-            padding:12px;
+  
+
+        .en-municipios-preview{
+            display:block;
+            max-width:340px;
+            line-height:1.32;
+            color:var(--en-text);
         }
 
-        .en-mini-card strong{
+        .en-municipios-box{
+            display:-webkit-box;
+            -webkit-line-clamp:3;
+            -webkit-box-orient:vertical;
+            overflow:hidden;
+            white-space:normal;
+            word-break:break-word;
+            overflow-wrap:anywhere;
+        }
+
+        .en-municipios-preview.expandido .en-municipios-box{
             display:block;
-            color:#0f172a;
-            margin-bottom:4px;
+            -webkit-line-clamp:unset;
+            overflow:visible;
+        }
+
+        .en-requerimiento-preview{
+            display:block;
+            white-space:normal;
+            word-break:break-word;
+            overflow-wrap:anywhere;
+            line-height:1.35;
+        }
+
+        .en-btn-ver-mas{
+            border:none;
+            background:transparent;
+            color:#2563eb;
+            font-weight:700;
+            font-size:.72rem;
+            cursor:pointer;
+            padding:0;
+            margin-top:4px;
+            line-height:1.2;
+        }
+
+        .en-btn-ver-mas:hover{
+            text-decoration:underline;
+        }
+
+        .en-action-group{
+            display:flex;
+            flex-direction:column;
+            gap:5px;
+            align-items:flex-start;
+        }
+
+        .en-action-group .en-btn-primary,
+        .en-action-group .en-btn-secondary{
+            min-width:100px;
+            justify-content:center;
+            text-align:center;
         }
 
         @media (max-width: 991.98px){
             .en-hero{padding:24px;}
             .en-card-header,.en-card-body{padding-left:18px;padding-right:18px;}
             .en-modal-grid{grid-template-columns:1fr;}
+            .en-col-municipio{
+                min-width:260px;
+                width:260px;
+                max-width:260px;
+            }
+            .en-municipios-preview{
+                max-width:260px;
+            }
         }
     </style>
 </head>
@@ -275,8 +433,6 @@ $modulo = 'Entregas';
     <?php include './admin/include/header.php'; ?>
 
     <div class="content">
-       
-
         <div class="en-page-wrap">
             <div class="col-12 col-xxl-11 mx-auto">
 
@@ -313,13 +469,13 @@ $modulo = 'Entregas';
                                 <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th>Secretaría</th>
-                                        <th>Departamento</th>
-                                        <th>Municipio</th>
-                                        <th>Requerimiento</th>
-                                        <th>Documento</th>
-                                        <th>Fecha aprobación</th>
-                                        <th>Acciones</th>
+                                        <th class="en-col-secretaria">Secretaría</th>
+                                        <th class="en-col-departamento">Departamento</th>
+                                        <th class="en-col-municipio">Municipio</th>
+                                        <th class="en-col-requerimiento">Requerimiento</th>
+                                        <th class="en-col-documento">Documento</th>
+                                        <th class="en-col-fecha">Fecha aprobación</th>
+                                        <th class="en-col-acciones">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody id="tbodyEntregas">
@@ -363,6 +519,20 @@ $modulo = 'Entregas';
         tbody.innerHTML = `<tr><td colspan="8" class="en-empty">${escapeHtml(message)}</td></tr>`;
     }
 
+    function renderMunicipios(text, previewLength = 160) {
+        if (!text) return '<span class="text-muted">Sin municipio</span>';
+
+        const cleanText = text.toString().trim();
+        const needsButton = cleanText.length > previewLength;
+
+        return `
+            <div class="en-municipios-preview ${needsButton ? '' : 'expandido'}">
+                <div class="en-municipios-box">${escapeHtml(cleanText)}</div>
+                ${needsButton ? '<button type="button" class="en-btn-ver-mas btn-toggle-municipios">Ver más</button>' : ''}
+            </div>
+        `;
+    }
+
     function renderRows(rows) {
         if (!Array.isArray(rows) || rows.length === 0) {
             tbody.innerHTML = `<tr><td colspan="8" class="en-empty">No hay requerimientos aprobados disponibles.</td></tr>`;
@@ -381,22 +551,26 @@ $modulo = 'Entregas';
             html += `
                 <tr>
                     <td><strong>${escapeHtml(row.id)}</strong></td>
-                    <td>${escapeHtml(row.secretaria || '')}</td>
-                    <td>${escapeHtml(row.departamento || '')}</td>
-                    <td>${escapeHtml(row.municipio || '')}</td>
-                    <td style="max-width:320px; white-space:normal;">${escapeHtml(row.requerimiento || '')}</td>
-                    <td>${documento}</td>
-                    <td>${escapeHtml(row.fecha_proceso || '')}</td>
-                    <td>
-                        <div class="d-flex gap-2 flex-wrap">
+                    <td class="en-col-secretaria">${escapeHtml(row.secretaria || '')}</td>
+                    <td class="en-col-departamento">${escapeHtml(row.departamento || '')}</td>
+                    <td class="en-col-municipio">
+                        ${renderMunicipios(row.municipios || '')}
+                    </td>
+                    <td class="en-col-requerimiento">
+                        <div class="en-requerimiento-preview">${escapeHtml(row.requerimiento || '')}</div>
+                    </td>
+                    <td class="en-col-documento">${documento}</td>
+                    <td class="en-col-fecha">${escapeHtml(row.fecha_proceso || '')}</td>
+                    <td class="en-col-acciones">
+                        <div class="en-action-group">
                             <button type="button" class="en-btn-primary btn-registrar-entrega"
                                 data-id="${escapeHtml(row.id)}"
                                 data-secretaria-id="${escapeHtml(row.tbl_secretaria_id)}"
                                 data-secretaria="${escapeHtml(row.secretaria || '')}"
                                 data-departamento-id="${escapeHtml(row.tbl_departamento_id || '')}"
                                 data-departamento="${escapeHtml(row.departamento || '')}"
-                                data-municipio-id="${escapeHtml(row.tbl_municipio_id || '')}"
-                                data-municipio="${escapeHtml(row.municipio || '')}"
+                                data-municipios-ids="${escapeHtml(row.municipios_ids || '')}"
+                                data-municipios="${escapeHtml(row.municipios || '')}"
                                 data-requerimiento="${escapeHtml(row.requerimiento || '')}"
                                 data-documento="${escapeHtml(row.documento_ruta || '')}">
                                 Registrar entrega
@@ -450,8 +624,8 @@ $modulo = 'Entregas';
                 </div>
 
                 <div class="en-field">
-                    <label>Municipio</label>
-                    <div class="en-mini-card"><strong>${dataset.municipio || ''}</strong></div>
+                    <label>Municipios</label>
+                    <div class="en-mini-card"><strong>${dataset.municipios || ''}</strong></div>
                 </div>
 
                 <div class="en-field en-field-full">
@@ -525,7 +699,7 @@ $modulo = 'Entregas';
             formData.append('tbl_requerimiento_id', dataset.id || '');
             formData.append('tbl_secretaria_id', dataset.secretariaId || '');
             formData.append('tbl_departamento_id', dataset.departamentoId || '');
-            formData.append('tbl_municipio_id', dataset.municipioId || '');
+            formData.append('tbl_municipio_id', dataset.municipiosIds || '');
             formData.append('requerimiento', dataset.requerimiento || '');
             formData.append('documento_ruta', dataset.documento || '');
             formData.append('entrega_detallada', result.value.entrega_detallada);
@@ -550,6 +724,7 @@ $modulo = 'Entregas';
             }
 
             Swal.fire('Éxito', data.output.message || 'Entrega guardada correctamente.', 'success');
+            cargarRequerimientosAprobados();
         } catch (error) {
             console.error(error);
             Swal.close();
@@ -562,6 +737,16 @@ $modulo = 'Entregas';
     }
 
     tbody.addEventListener('click', function (event) {
+        const toggleBtn = event.target.closest('.btn-toggle-municipios');
+        if (toggleBtn) {
+            const container = toggleBtn.closest('.en-municipios-preview');
+            if (container) {
+                container.classList.toggle('expandido');
+                toggleBtn.textContent = container.classList.contains('expandido') ? 'Ver menos' : 'Ver más';
+            }
+            return;
+        }
+
         const btn = event.target.closest('.btn-registrar-entrega');
         if (!btn) return;
 
@@ -571,8 +756,8 @@ $modulo = 'Entregas';
             secretaria: btn.dataset.secretaria,
             departamentoId: btn.dataset.departamentoId,
             departamento: btn.dataset.departamento,
-            municipioId: btn.dataset.municipioId,
-            municipio: btn.dataset.municipio,
+            municipiosIds: btn.dataset.municipiosIds,
+            municipios: btn.dataset.municipios,
             requerimiento: btn.dataset.requerimiento,
             documento: btn.dataset.documento
         });

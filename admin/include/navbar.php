@@ -45,7 +45,7 @@ function groupExpanded(string $currentPage, array $pages): string {
       <ul class="navbar-nav flex-column" id="navbarVerticalNav">
 
         <!-- DASHBOARD -->
-        <?php $grpDashboard = ['dashboard.php']; ?>
+        <?php $grpDashboard = ['dashboardnew.php']; ?>
         <li class="nav-item">
           <div class="nav-item-wrapper">
             <a class="nav-link dropdown-indicator label-1"
@@ -69,7 +69,7 @@ function groupExpanded(string $currentPage, array $pages): string {
                 <li class="collapsed-nav-item-title d-none">Inicio</li>
 
                 <li class="nav-item">
-                  <a class="nav-link <?php echo isActivePage($currentPage, 'dashboard.php'); ?>" href="dashboard.php">
+                  <a class="nav-link <?php echo isActivePage($currentPage, 'dashboardnew.php'); ?>" href="dashboardnew.php">
                     <div class="d-flex align-items-center">
                       <span class="nav-link-text">Dashboard principal</span>
                     </div>
@@ -81,7 +81,7 @@ function groupExpanded(string $currentPage, array $pages): string {
         </li>
 
         <!-- MAPAS -->
-        <?php $grpMapas = ['mapa_visitas_departamento.php','mapa_colombia_colaboradores.php','colombia.php','mapa_geolocalizacion.php']; ?>
+        <!-- <?php $grpMapas = ['mapa_visitas_departamento.php','mapa_colombia_colaboradores.php','colombia.php','mapa_geolocalizacion.php']; ?>
         <li class="nav-item mt-3">
           <p class="navbar-vertical-label app-sidebar__label">Visualización</p>
           <hr class="navbar-vertical-line app-sidebar__line" />
@@ -137,7 +137,7 @@ function groupExpanded(string $currentPage, array $pages): string {
               </ul>
             </div>
           </div>
-        </li>
+        </li> -->
 
         <!-- REQUERIMIENTOS -->
         <?php $grpRequerimientos = ['candidatos.php','consulta_requerimientos.php','entregas.php','subir_beneficiarios.php']; ?>
@@ -197,13 +197,20 @@ function groupExpanded(string $currentPage, array $pages): string {
                     </div>
                   </a>
                 </li>
+                <li class="nav-item">
+                  <a class="nav-link <?php echo isActivePage($currentPage, 'ver_beneficiarios.php'); ?>" href="ver_beneficiarios.php">
+                    <div class="d-flex align-items-center">
+                      <span class="nav-link-text">Ver beneficiarios</span>
+                    </div>
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
         </li>
 
         <!-- INGRESO INFORMACIÓN -->
-        <?php $grpIngreso = ['registro_colaboradores.php','lideres.php','reuniones.php','candidatos.php','cuadro_control_inscritos.php','cps.php','referidos_consulta.php','reporte_mesas.php','reporte_mesas_cps.php','registro_ingresos.php','reportes.php']; ?>
+        <!-- <?php $grpIngreso = ['registro_colaboradores.php','lideres.php','reuniones.php','candidatos.php','cuadro_control_inscritos.php','cps.php','referidos_consulta.php','reporte_mesas.php','reporte_mesas_cps.php','registro_ingresos.php','reportes.php']; ?>
         <li class="nav-item mt-3">
           <p class="navbar-vertical-label app-sidebar__label">Ingreso información</p>
           <hr class="navbar-vertical-line app-sidebar__line" />
@@ -303,7 +310,7 @@ function groupExpanded(string $currentPage, array $pages): string {
               </ul>
             </div>
           </div>
-        </li>
+        </li> -->
 
         <!-- CONFIGURACIÓN -->
         <?php if ($isAdmin): ?>

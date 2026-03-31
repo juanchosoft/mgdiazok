@@ -139,44 +139,53 @@ $modulo = 'Subir Beneficiarios';
             background:linear-gradient(135deg, #0f172a, #162033);
             color:#fff;
             border:none;
-            font-size:.83rem;
+            font-size:.75rem;
             font-weight:800;
             text-transform:uppercase;
-            padding:15px 14px;
+            padding:11px 12px;
             white-space:nowrap;
             text-align:left;
+            line-height:1.15;
         }
 
         .sb-table tbody td{
-            padding:14px;
+            padding:9px 12px;
             vertical-align:top;
             border-bottom:1px solid #edf2f8;
             color:var(--sb-text);
+            font-size:12px;
+            line-height:1.35;
         }
 
         .sb-table tbody tr:hover{
             background:#f8fbff;
         }
 
+        .sb-table tbody td strong{
+            font-size:12px;
+        }
+
         .sb-btn-primary,
         .sb-btn-secondary,
         .sb-btn-success{
             border:none;
-            border-radius:12px;
-            padding:10px 14px;
+            border-radius:10px;
+            padding:7px 11px;
             font-weight:800;
             cursor:pointer;
             text-decoration:none;
             display:inline-flex;
             align-items:center;
-            gap:8px;
+            gap:6px;
             transition:all .2s ease;
+            font-size:.76rem;
+            line-height:1.2;
         }
 
         .sb-btn-primary{
             color:#fff;
             background:linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #0ea5e9 100%);
-            box-shadow:0 16px 34px rgba(37,99,235,.26);
+            box-shadow:0 12px 24px rgba(37,99,235,.22);
         }
 
         .sb-btn-secondary{
@@ -194,11 +203,11 @@ $modulo = 'Subir Beneficiarios';
             display:inline-flex;
             align-items:center;
             gap:6px;
-            padding:8px 12px;
+            padding:5px 9px;
             border-radius:999px;
             background:#f5f9ff;
             color:#2563eb;
-            font-size:.82rem;
+            font-size:.73rem;
             font-weight:800;
             text-decoration:none;
             border:1px solid rgba(37,99,235,.18);
@@ -217,16 +226,118 @@ $modulo = 'Subir Beneficiarios';
 
         .sb-actions{
             display:flex;
-            gap:8px;
-            flex-wrap:wrap;
+            flex-direction:column;
+            gap:6px;
+            align-items:flex-start;
+        }
+
+        .sb-actions .sb-btn-primary,
+        .sb-actions .sb-btn-success{
+            min-width:120px;
+            justify-content:center;
+            text-align:center;
         }
 
         .sb-mini{
             display:block;
-            max-width:280px;
+            max-width:190px;
             white-space:normal;
             word-break:break-word;
-            line-height:1.45;
+            overflow-wrap:anywhere;
+            line-height:1.35;
+            font-size:12px;
+        }
+
+        .sb-col-id{
+            min-width:90px;
+            width:90px;
+        }
+
+        .sb-col-req-id{
+            min-width:110px;
+            width:110px;
+        }
+
+        .sb-col-secretaria{
+            min-width:110px;
+            width:110px;
+        }
+
+        .sb-col-departamento{
+            min-width:120px;
+            width:120px;
+        }
+
+        .sb-col-municipio{
+            min-width:220px;
+            width:220px;
+            max-width:220px;
+        }
+
+        .sb-col-requerimiento{
+            min-width:140px;
+            width:140px;
+            max-width:140px;
+        }
+
+        .sb-col-documento{
+            min-width:120px;
+            width:120px;
+        }
+
+        .sb-col-detalle{
+            min-width:140px;
+            width:140px;
+            max-width:140px;
+        }
+
+        .sb-col-fecha{
+            min-width:120px;
+            width:120px;
+        }
+
+        .sb-col-acciones{
+            min-width:150px;
+            width:150px;
+        }
+
+        .sb-municipios-preview{
+            display:block;
+            max-width:220px;
+            line-height:1.32;
+            color:var(--sb-text);
+        }
+
+        .sb-municipios-box{
+            display:-webkit-box;
+            -webkit-line-clamp:3;
+            -webkit-box-orient:vertical;
+            overflow:hidden;
+            white-space:normal;
+            word-break:break-word;
+            overflow-wrap:anywhere;
+        }
+
+        .sb-municipios-preview.expandido .sb-municipios-box{
+            display:block;
+            -webkit-line-clamp:unset;
+            overflow:visible;
+        }
+
+        .sb-btn-ver-mas{
+            border:none;
+            background:transparent;
+            color:#2563eb;
+            font-weight:700;
+            font-size:.72rem;
+            cursor:pointer;
+            padding:0;
+            margin-top:4px;
+            line-height:1.2;
+        }
+
+        .sb-btn-ver-mas:hover{
+            text-decoration:underline;
         }
 
         .swal2-html-container .sb-modal-grid{
@@ -269,6 +380,14 @@ $modulo = 'Subir Beneficiarios';
         @media (max-width: 991.98px){
             .sb-hero{padding:24px;}
             .sb-card-header,.sb-card-body{padding-left:18px;padding-right:18px;}
+            .sb-col-municipio{
+                min-width:200px;
+                width:200px;
+                max-width:200px;
+            }
+            .sb-municipios-preview{
+                max-width:200px;
+            }
         }
     </style>
 </head>
@@ -322,16 +441,16 @@ $modulo = 'Subir Beneficiarios';
                             <table class="sb-table">
                                 <thead>
                                     <tr>
-                                        <th># Entrega</th>
-                                        <th># Requerimiento</th>
-                                        <th>Secretaría</th>
-                                        <th>Departamento</th>
-                                        <th>Municipio</th>
-                                        <th>Requerimiento</th>
-                                        <th>Documento</th>
-                                        <th>Detalle entrega</th>
-                                        <th>Fecha entrega</th>
-                                        <th>Acciones</th>
+                                        <th class="sb-col-id"># Entrega</th>
+                                        <th class="sb-col-req-id"># Requerimiento</th>
+                                        <th class="sb-col-secretaria">Secretaría</th>
+                                        <th class="sb-col-departamento">Departamento</th>
+                                        <th class="sb-col-municipio">Municipio</th>
+                                        <th class="sb-col-requerimiento">Requerimiento</th>
+                                        <th class="sb-col-documento">Documento</th>
+                                        <th class="sb-col-detalle">Detalle entrega</th>
+                                        <th class="sb-col-fecha">Fecha entrega</th>
+                                        <th class="sb-col-acciones">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody id="tbodySubirBeneficiarios">
@@ -378,6 +497,20 @@ $modulo = 'Subir Beneficiarios';
             return escapeHtml(clean);
         }
         return escapeHtml(clean.substring(0, length)) + '...';
+    }
+
+    function renderMunicipios(text, previewLength = 140) {
+        if (!text) return '<span class="text-muted">Sin municipio</span>';
+
+        const cleanText = text.toString().trim();
+        const needsButton = cleanText.length > previewLength;
+
+        return `
+            <div class="sb-municipios-preview ${needsButton ? '' : 'expandido'}">
+                <div class="sb-municipios-box">${escapeHtml(cleanText)}</div>
+                ${needsButton ? '<button type="button" class="sb-btn-ver-mas btn-toggle-municipios">Ver más</button>' : ''}
+            </div>
+        `;
     }
 
     function showLoadingAlert(title = 'Procesando...', text = 'Por favor espera un momento.') {
@@ -448,16 +581,16 @@ $modulo = 'Subir Beneficiarios';
 
             html += `
                 <tr>
-                    <td><strong>${escapeHtml(row.id)}</strong></td>
-                    <td>${escapeHtml(row.tbl_requerimiento_id || '')}</td>
-                    <td>${escapeHtml(row.secretaria || '')}</td>
-                    <td>${escapeHtml(row.departamento || row.tbl_departamento_id || '')}</td>
-                    <td>${escapeHtml(row.municipio || '')}</td>
-                    <td><div class="sb-mini">${truncateText(row.requerimiento, 90)}</div></td>
-                    <td>${documento}</td>
-                    <td><div class="sb-mini">${truncateText(row.entrega_detallada, 90)}</div></td>
-                    <td>${escapeHtml(row.dtcreate || '')}</td>
-                    <td>
+                    <td class="sb-col-id"><strong>${escapeHtml(row.id)}</strong></td>
+                    <td class="sb-col-req-id">${escapeHtml(row.tbl_requerimiento_id || row.id || '')}</td>
+                    <td class="sb-col-secretaria">${escapeHtml(row.secretaria || '')}</td>
+                    <td class="sb-col-departamento">${escapeHtml(row.departamento || row.tbl_departamento_id || '')}</td>
+                    <td class="sb-col-municipio">${renderMunicipios(row.municipios || row.municipio || '')}</td>
+                    <td class="sb-col-requerimiento"><div class="sb-mini">${truncateText(row.requerimiento, 90)}</div></td>
+                    <td class="sb-col-documento">${documento}</td>
+                    <td class="sb-col-detalle"><div class="sb-mini">${truncateText(row.entrega_detallada || 'Entrega registrada', 90)}</div></td>
+                    <td class="sb-col-fecha">${escapeHtml(row.fecha_proceso || row.dtcreate || '')}</td>
+                    <td class="sb-col-acciones">
                         <div class="sb-actions">
                             <a href="admin/ajax/beneficiarios_export.php?entrega_id=${encodeURIComponent(row.id)}" class="sb-btn-success">
                                 <i class="uil uil-file-download-alt"></i>
@@ -467,13 +600,13 @@ $modulo = 'Subir Beneficiarios';
                             <button type="button"
                                 class="sb-btn-primary btn-subir-beneficiarios"
                                 data-entrega-id="${escapeHtml(row.id)}"
-                                data-requerimiento-id="${escapeHtml(row.tbl_requerimiento_id || '')}"
+                                data-requerimiento-id="${escapeHtml(row.tbl_requerimiento_id || row.id || '')}"
                                 data-secretaria-id="${escapeHtml(row.tbl_secretaria_id || '')}"
                                 data-secretaria="${escapeHtml(row.secretaria || '')}"
                                 data-departamento-id="${escapeHtml(row.tbl_departamento_id || '')}"
                                 data-departamento="${escapeHtml(row.departamento || '')}"
-                                data-municipio-id="${escapeHtml(row.tbl_municipio_id || '')}"
-                                data-municipio="${escapeHtml(row.municipio || '')}"
+                                data-municipio-id="${escapeHtml(row.municipios_ids || row.tbl_municipio_id || '')}"
+                                data-municipio="${escapeHtml(row.municipios || row.municipio || '')}"
                                 data-requerimiento="${escapeHtml(row.requerimiento || '')}">
                                 <i class="uil uil-upload"></i>
                                 Subir beneficiarios
@@ -496,10 +629,12 @@ $modulo = 'Subir Beneficiarios';
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
                 },
-                body: 'op=getAll'
+                body: 'op=getRequerimientosAprobados'
             });
 
             const rawText = await response.text();
+            console.log('Respuesta subir beneficiarios:', rawText);
+
             let data;
 
             try {
@@ -513,7 +648,7 @@ $modulo = 'Subir Beneficiarios';
 
             if (!data || !data.output || data.output.valid !== true) {
                 showErrorAlert((data && data.output && data.output.message) ? data.output.message : 'No fue posible consultar las entregas.');
-                setLoadingTable('No fue posible consultar las entregas.');
+                setLoadingTable((data && data.output && data.output.message) ? data.output.message : 'No fue posible consultar las entregas.');
                 return;
             }
 
@@ -534,7 +669,7 @@ $modulo = 'Subir Beneficiarios';
         const delimiter = lines[0].includes(';') ? ';' : ',';
         const headers = lines[0].split(delimiter).map(h => h.trim().toLowerCase());
 
-        const required = ['cc', 'nombre', 'celular', 'fecha_nacimiento', 'fecha_recibido'];
+        const required = ['cc', 'nombre', 'celular'];
 
         required.forEach(field => {
             if (!headers.includes(field)) {
@@ -574,15 +709,11 @@ $modulo = 'Subir Beneficiarios';
                     </div>
 
                     <div class="sb-modal-box">
-                        <span class="sb-modal-label">Municipio</span>
-                        ${escapeHtml(dataset.municipio || '')}
+                           <span class="sb-modal-label">Requerimiento</span>
+                         ${escapeHtml(dataset.requerimiento || '')}
                     </div>
 
-                    <div class="sb-modal-box sb-modal-full">
-                        <span class="sb-modal-label">Requerimiento</span>
-                        ${escapeHtml(dataset.requerimiento || '')}
-                    </div>
-
+                  
                     <div class="sb-modal-box sb-modal-full">
                         <span class="sb-modal-label">Archivo de beneficiarios</span>
                         <input type="file" id="swal_archivo_beneficiarios" accept=".csv,.txt">
@@ -602,7 +733,12 @@ $modulo = 'Subir Beneficiarios';
                     const rows = parseCSV(text);
 
                     return {
-                        rows: rows
+                        rows: rows.map(function (row) {
+                            row.secretaria_entrega = dataset.secretaria || '';
+                            row.departamento_entrega = dataset.departamento || '';
+                            row.municipio_entrega = dataset.municipio || '';
+                            return row;
+                        })
                     };
                 } catch (error) {
                     Swal.showValidationMessage(error.message || 'No se pudo procesar el archivo.');
@@ -654,9 +790,9 @@ $modulo = 'Subir Beneficiarios';
                 return;
             }
 
-            const res       = data.output.response || {};
+            const res = data.output.response || {};
             const insertados = res.insertados || 0;
-            const omitidos   = res.omitidos   || [];
+            const omitidos = res.omitidos || [];
 
             let html = `<div style="text-align:left">
                 <p style="margin-bottom:10px">
@@ -711,6 +847,16 @@ $modulo = 'Subir Beneficiarios';
     }
 
     tbody.addEventListener('click', function (event) {
+        const toggleBtn = event.target.closest('.btn-toggle-municipios');
+        if (toggleBtn) {
+            const container = toggleBtn.closest('.sb-municipios-preview');
+            if (container) {
+                container.classList.toggle('expandido');
+                toggleBtn.textContent = container.classList.contains('expandido') ? 'Ver menos' : 'Ver más';
+            }
+            return;
+        }
+
         const btn = event.target.closest('.btn-subir-beneficiarios');
         if (!btn) return;
 
